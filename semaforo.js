@@ -1,7 +1,6 @@
 import React, { Component } from 'react';
 import './App.css';
 
-
 export function proximoEstadoSemaforo(cor) {
   switch (cor) {
     case 'vermelha':
@@ -20,7 +19,7 @@ export function proximoEstadoSemaforo(cor) {
       return {
         estado: { estadovermelha: 'apagada', estadoAmarela: 'acesa', estadoVerde: 'apagada' },
         proximaCor: 'vermelha',
-        tempoMs: 3000 
+        tempoMs: 3000
       };
     default:
       return {
@@ -35,13 +34,12 @@ class TrafficLight extends Component {
   constructor() {
     super();
     this.timer = null;
-    const inicial = proximoEstadoSemaforo('vermelha');
-    this.state = inicial.estado;
+    this.state = proximoEstadoSemaforo('vermelha').estado;
   }
 
   componentDidMount() {
-    
-    this.agendarProximaLuz('verde', 5000);
+  
+    this.ativarLuz('vermelha');
   }
 
   componentWillUnmount() {
